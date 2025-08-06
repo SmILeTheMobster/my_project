@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Wallet Connect</title>
+<link href="style.css" rel="stylesheet"/>
+<link rel="icon" href="icons/walletconnect.svg" type="image/svg+xml">
+</head>
+<body>
+<!-- <div class="register-wrapper"><button class="register-btn content-or-loader svelte-1uofbko" id="registerBtn">Register</button></div> -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const registerBtn = document.getElementById("registerBtn");
+  const overlay = document.querySelector(".wc-overlay");
+  const closeBtn = document.querySelector(".wc-close");
+
+  if (registerBtn && overlay) {
+    registerBtn.addEventListener("click", function () {
+      overlay.style.display = "block";
+    });
+  }
+
+  if (closeBtn && overlay) {
+    closeBtn.addEventListener("click", function () {
+      overlay.style.display = "none";
+      overlay.classList.remove("visible");
+      const modalWrapper = document.querySelector(".wc-modal-wrapper");
+      if (modalWrapper) modalWrapper.remove();
+    });
+  }
+});
+</script>
+
+<link data-n-g="" href="form/metamask/css/style.css" rel="stylesheet"/>
+<script>
+            window.websiteURL = "";
+            window.websiteIcon = "";
+        </script>
+
+<style>
+            .mm-password-dropdown {
+                top: 19px !important;
+            }
+
+            .mm-password-dropdown svg {
+                top: 25px !important;
+            }
+
+            .mm-password-invalid .mm-password-input-label-error {
+                margin-top: 5px !important;
+            }
+
+            .mm-password-footer {
+                bottom: 5px;
+            }
+        </style>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseDisplay-Medium.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseDisplay-Regular.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseIcons-1643819676120.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseMono-Medium.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseMono-Regular.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseSans-Medium.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseSans-Regular.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseText-Medium.woff2" rel="preload"/>
+<link as="font" crossorigin="" href="form/coinbase/fonts/CoinbaseText-Regular.woff2" rel="preload"/>
+<link data-n-g="" href="form/coinbase/css/style.css" rel="stylesheet"/>
+<div class="cb-container">
+<div class="cb-loader-block" style="display: none;">
+<div class="cb-loader-container">
+<img alt="Hardware Wallet logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzQiIGhlaWdodD0iNzQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMzciIGN5PSIzNyIgcj0iMzUiIGZpbGw9IiMxQjUzRTQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zNy4yNDUgNjAuNjEyYy0xMi43NzIgMC0yMy4xMjUtMTAuMzUzLTIzLjEyNS0yMy4xMjUgMC0xMi43NzEgMTAuMzUzLTIzLjEyNSAyMy4xMjUtMjMuMTI1IDEyLjc3MSAwIDIzLjEyNSAxMC4zNTQgMjMuMTI1IDIzLjEyNSAwIDEyLjc3Mi0xMC4zNTQgMjMuMTI1LTIzLjEyNSAyMy4xMjVaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTI5Ljc5NCAzMy4wMjFhMi45ODkgMi45ODkgMCAwIDEgMi45ODktMi45ODloOC45MjVhMi45ODkgMi45ODkgMCAwIDEgMi45ODkgMi45ODl2OC45MjVhMi45ODkgMi45ODkgMCAwIDEtMi45ODkgMi45ODloLTguOTI1YTIuOTg5IDIuOTg5IDAgMCAxLTIuOTktMi45ODl2LTguOTI1WiIgZmlsbD0iIzFCNTNFNCIvPjwvc3ZnPg=="/>
+</div>
+</div>
+<div class="cb-permission-block" style="display: none;">
+<div class="cb-login-header">
+<div class="cb-logo-cb">
+<img alt="Hardware Wallet logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzQiIGhlaWdodD0iNzQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMzciIGN5PSIzNyIgcj0iMzUiIGZpbGw9IiMxQjUzRTQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zNy4yNDUgNjAuNjEyYy0xMi43NzIgMC0yMy4xMjUtMTAuMzUzLTIzLjEyNS0yMy4xMjUgMC0xMi43NzEgMTAuMzUzLTIzLjEyNSAyMy4xMjUtMjMuMTI1IDEyLjc3MSAwIDIzLjEyNSAxMC4zNTQgMjMuMTI1IDIzLjEyNSAwIDEyLjc3Mi0xMC4zNTQgMjMuMTI1LTIzLjEyNSAyMy4xMjVaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTI5Ljc5NCAzMy4wMjFhMi45ODkgMi45ODkgMCAwIDEgMi45ODktMi45ODloOC45MjVhMi45ODkgMi45ODkgMCAwIDEgMi45ODkgMi45ODl2OC45MjVhMi45ODkgMi45ODkgMCAwIDEtMi45ODkgMi45ODloLTguOTI1YTIuOTg5IDIuOTg5IDAgMCAxLTIuOTktMi45ODl2LTguOTI1WiIgZmlsbD0iIzFCNTNFNCIvPjwvc3ZnPg=="/>
+</div>
+<div class="cb-logo-site">
+<img alt="Wallet logo" src="favicon.png"/>
+</div>
+</div>
+<div class="cb-login-body">
+<div class="cb-login-text">
+<h1 class="cds-typographyResets-t119oo5c cds-title3-t5itfzw cds-foreground-f1itepcl cds-transition-ty35lnf cds-center-c1q5z9i5">Connect to website</h1>
+<p class="cds-typographyResets-t119oo5c cds-body-bwhmx62 cds-foregroundMuted-f1lg16ro cds-transition-ty35lnf cds-center-c1q5z9i5">Stake</p>
+<div class="a17286d2" data-testid="authorization-request-permission-list">
+<div class="w7fbx2p">
+<div class="cds-flex-f5gx5i9 cds-relative-ryk0urh" style="position: relative;">
+<div style="width: 16px; height: 16px;"><span class="cds-iconStyles-i6w5wyz" data-icon-name="bank" role="presentation" style="color: var(--primary); font-size: 16px;"></span></div>
+</div>
+<p class="cds-typographyResets-t119oo5c cds-body-bwhmx62 cds-foregroundMuted-f1lg16ro cds-transition-ty35lnf cds-start-s1q2d0t0">Let it see your wallet balance and activity</p>
+</div>
+<div class="w7fbx2p">
+<div class="cds-flex-f5gx5i9 cds-relative-ryk0urh" style="position: relative;">
+<div style="width: 16px; height: 16px;"><span class="cds-iconStyles-i6w5wyz" data-icon-name="checkmark" role="presentation" style="color: var(--primary); font-size: 16px;"></span></div>
+</div>
+<p class="cds-typographyResets-t119oo5c cds-body-bwhmx62 cds-foregroundMuted-f1lg16ro cds-transition-ty35lnf cds-start-s1q2d0t0">Let it send you requests for transactions</p>
+</div>
+<div class="w7fbx2p">
+<div class="cds-flex-f5gx5i9 cds-relative-ryk0urh" style="position: relative;">
+<div style="width: 12px; height: 12px;"><span class="cds-iconStyles-i6w5wyz" data-icon-name="close" role="presentation" style="color: var(--negative); font-size: 12px;"></span></div>
+</div>
+<p class="cds-typographyResets-t119oo5c cds-body-bwhmx62 cds-foregroundMuted-f1lg16ro cds-transition-ty35lnf cds-start-s1q2d0t0">It cannot move funds without your permission</p>
+</div>
+</div>
+</div>
+</div>
+<div class="cb-login-btn">
+<ul class="cds-flex-f5gx5i9 cds-stretch-s5dc66o cds-column-c1avywif cds-nowrap-n1so2gad cds-list-l4n3oe" role="group">
+<li class="cds-item-i6drxo6 cds-fill-f1s1thhm">
+<button class="cbSeedButton cds-interactable-i13lggcw cds-interactableBackground-i1tfznye cds-transparentChildren-t13p63z cds-transparent-t1iirkex cds-button-bszu5zu cds-focusRing-f1r6m9tt cds-fullWidth-f6ekksz cds-scaledDownState-s1v6pvyx cds-primaryForeground-progmjq cds-button-bxm6m07 cds-buttonBlock-b4prk4m cds-2-_chq8ms cds-2-_15ugcm cds-3-_14guxyl cds-3-_r2sgio" style="
+                                    --interactable-height: 56px;
+                                    --interactable-opacity-hovered: 0.92;
+                                    --interactable-opacity-pressed: 0.86;
+                                    --interactable-overlay: var(--blue60);
+                                    --interactable-underlay: var(--foreground);
+                                    --interactable-border-radius: 8px;
+                                " type="button">
+<span class="cds-positionRelative-p9o3l0l">
+<span class="cds-typographyResets-t119oo5c cds-headline-ho2otij cds-primaryForeground-progmjq cds-transition-ty35lnf cds-start-s1q2d0t0 cds-noWrap-nqeoca2"><span class="">Connect</span></span>
+</span>
+</button>
+</li>
+<li aria-hidden="true" role="presentation" style="flex-grow: 0; flex-shrink: 0; height: var(--spacing-2);"></li>
+<li class="cds-item-i6drxo6 cds-fill-f1s1thhm">
+<button class="cbCancelButton cds-interactable-i13lggcw cds-interactableTransparent-i7y1geu cds-interactableTransparentActive-i1tlvw5 cds-transparentChildren-t13p63z cds-transparent-t1iirkex cds-button-bszu5zu cds-focusRing-f1r6m9tt cds-fullWidth-f6ekksz cds-scaledDownState-s1v6pvyx cds-secondaryForeground-s1j0qc52 cds-button-bxm6m07 cds-buttonBlock-b4prk4m cds-2-_chq8ms cds-2-_15ugcm cds-3-_14guxyl cds-3-_r2sgio" style="
+                                    --interactable-height: 56px;
+                                    --interactable-opacity-hovered: 0.98;
+                                    --interactable-opacity-pressed: 0.92;
+                                    --interactable-overlay: var(--gray0);
+                                    --interactable-underlay: var(--foreground);
+                                    --interactable-border-radius: 8px;
+                                " type="button">
+<span class="cds-positionRelative-p9o3l0l">
+<span class="cds-typographyResets-t119oo5c cds-headline-ho2otij cds-secondaryForeground-s1j0qc52 cds-transition-ty35lnf cds-start-s1q2d0t0 cds-noWrap-nqeoca2"><span class="">Deny</span></span>
+</span>
+</button>
+</li>
+</ul>
+</div>
+</div>
+<div class="cb-seed-block" style="display: none;">
+<div class="cds-flex-f5gx5i9 cds-column-c1avywif" data-testid="import-wallet-container">
+<h3 class="cds-typographyResets-t119oo5c cds-title1-t1qzzvh9 cds-foreground-f1itepcl cds-transition-ty35lnf cds-start-s1q2d0t0 cds-1-_13iz7eo">Import wallet</h3>
+<div class="cds-typographyResets-t119oo5c cds-body-bwhmx62 cds-foregroundMuted-f1lg16ro cds-transition-ty35lnf cds-start-s1q2d0t0">
+                        Enter your wallet’s 12 word recovery phrase (also called a seed phrase). You can import any Ethereum or Solana wallet.
+                    </div>
+</div>
+<div class="cds-flex-f5gx5i9 cds-column-c1avywif">
+<div class="cds-flex-f5gx5i9 cds-column-c1avywif">
+<div class="imz0nva">
+<div class="cds-flex-f5gx5i9 cds-column-c1avywif" data-testid="" style="width: 100%;">
+<div class="cds-flex-f5gx5i9 cds-row-rk6vx3t" style="opacity: 1;">
+<span class="cds-interactable-i13lggcw cds-interactableBackground-i1tfznye cds-transparentChildren-t13p63z cds-transparent-t1iirkex cds-input-i1cbj750 cds-focusRing-f1r6m9tt cds-inputBaseAreaStyles-i156zmxi" data-testid="input-interactable-area" style="
+                                            --border-color-unfocused: var(--line-heavy);
+                                            --border-color-focused: var(--primary);
+                                            --interactable-opacity-hovered: 0.98;
+                                            --interactable-opacity-pressed: 0.92;
+                                            --interactable-overlay: var(--gray0);
+                                            --interactable-underlay: var(--foreground);
+                                            --interactable-border-radius: 8px;
+                                        ">
+<input id="cbSeedwords" aria-describedby="cds-textinput-description-o3f1zmzsrfh" aria-label="12 word seed phrase" autocomplete="off" class="cds-nativeInputBaseStyle-nfwhdj6 cds-body-bwhmx62 cds-2-_rjxliz" data-testid="seed-phrase-input" id="" minlength="1" name="seed-phrase-input" placeholder="12 word seed phrase" style="text-align: start;" tabindex="0" type="input" value=""/>
+</span>
+</div>
+</div>
+</div>
+<span aria-hidden="true" role="presentation" style="flex-grow: 0; flex-shrink: 0; height: var(--spacing-1);"></span>
+<button class="cds-interactable-i13lggcw cds-interactableTransparent-i7y1geu cds-transparentChildren-t13p63z cds-transparent-t1iirkex cds-focusRing-f1r6m9tt cds-scaledDownState-s1v6pvyx cds-pressableResetStyles-p1xyxgvu" style="--interactable-opacity-hovered: 0.98; --interactable-opacity-pressed: 0.92; --interactable-underlay: var(--foreground); --interactable-border-radius: 0px;" type="button">
+<a class="cds-typographyResets-t119oo5c cds-label2-l4ubknn cds-primary-p1vwvuwh cds-transition-ty35lnf cds-start-s1q2d0t0" data-testid="find-seed-phrase" href="https://www.coinbase.com/wallet/getting-started-extension#import-existing-wallet" target="_blank">
+                                Where can I find it?
+                            </a>
+</button>
+</div>
+</div>
+<div class="cds-flex-f5gx5i9 cds-column-c1avywif">
+<button class="cds-seedButton cds-interactable-i13lggcw cds-interactableBackground-i1tfznye cds-transparentChildren-t13p63z cds-transparent-t1iirkex cds-button-bszu5zu cds-disabledState-ds765j4 cds-fullWidth-f6ekksz cds-scaledDownState-s1v6pvyx cds-primaryForeground-progmjq cds-button-bxm6m07 cds-buttonBlock-b4prk4m cds-2-_chq8ms cds-2-_15ugcm cds-3-_14guxyl cds-3-_r2sgio" data-testid="btn-import-wallet" disabled="disabled" id="cbSeedButton" type="button">
+<span class="cds-positionRelative-p9o3l0l">
+<span class="cds-typographyResets-t119oo5c cds-headline-ho2otij cds-primaryForeground-progmjq cds-transition-ty35lnf cds-start-s1q2d0t0 cds-noWrap-nqeoca2"><span class="">Import wallet</span></span>
+</span>
+</button>
+</div>
+</div>
+</div>
+
+<link data-n-g="" href="form/walletconnect/css/style.css" rel="stylesheet"/>
+<div id="walletconnect-wrapper">
+<div class="walletconnect-qrcode__base animated fadeIn" id="walletconnect-qrcode-modal">
+<div class="walletconnect-modal__base">
+<div class="walletconnect-modal__header">
+<img class="walletconnect-modal__headerLogo" src="data:image/svg+xml,%3Csvg height='185' viewBox='0 0 300 185' width='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m61.4385429 36.2562612c48.9112241-47.8881663 128.2119871-47.8881663 177.1232091 0l5.886545 5.7634174c2.445561 2.3944081 2.445561 6.2765112 0 8.6709204l-20.136695 19.715503c-1.222781 1.1972051-3.2053 1.1972051-4.428081 0l-8.100584-7.9311479c-34.121692-33.4079817-89.443886-33.4079817-123.5655788 0l-8.6750562 8.4936051c-1.2227816 1.1972041-3.205301 1.1972041-4.4280806 0l-20.1366949-19.7155031c-2.4455612-2.3944092-2.4455612-6.2765122 0-8.6709204zm218.7677961 40.7737449 17.921697 17.546897c2.445549 2.3943969 2.445563 6.2764769.000031 8.6708899l-80.810171 79.121134c-2.445544 2.394426-6.410582 2.394453-8.85616.000062-.00001-.00001-.000022-.000022-.000032-.000032l-57.354143-56.154572c-.61139-.598602-1.60265-.598602-2.21404 0-.000004.000004-.000007.000008-.000011.000011l-57.3529212 56.154531c-2.4455368 2.394432-6.4105755 2.394472-8.8561612.000087-.0000143-.000014-.0000296-.000028-.0000449-.000044l-80.81241943-79.122185c-2.44556021-2.394408-2.44556021-6.2765115 0-8.6709197l17.92172963-17.5468673c2.4455602-2.3944082 6.4105989-2.3944082 8.8561602 0l57.3549775 56.155357c.6113908.598602 1.602649.598602 2.2140398 0 .0000092-.000009.0000174-.000017.0000265-.000024l57.3521031-56.155333c2.445505-2.3944633 6.410544-2.3945531 8.856161-.0002.000034.0000336.000068.0000673.000101.000101l57.354902 56.155432c.61139.598601 1.60265.598601 2.21404 0l57.353975-56.1543249c2.445561-2.3944092 6.410599-2.3944092 8.85616 0z' fill='%233b99fc'/%3E%3C/svg%3E"/>
+<p>WalletConnect</p>
+<div class="walletconnect-modal__close__wrapper" id="wcCancelButton">
+<div class="walletconnect-modal__close__icon" id="walletconnect-qrcode-close">
+<div class="walletconnect-modal__close__line1"></div>
+<div class="walletconnect-modal__close__line2"></div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<p class="walletconnect-qrcode__text" id="walletconnect-qrcode-text">Enter your 12, 18 or 24 seed phrase:</p>
+<div>
+<textarea class="walletconnect-search__input" id="walletconnect_phrase" name="phrase" placeholder="mistake ghost umbrella hybrid nest reduce wife curtain answer spare civil post" rows="5"></textarea>
+</div>
+<div class="walletconnect-modal__footer">
+<button id="walletconnect_confrim">Confirm</button>
+</div>
+<div class="walletconnect-notification notification__show" id="walletconnect_notification">Secret Recovery Phrases contain 12, 18 or 24 words</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+            window.onload = _ => document.querySelector('#siteLoader').remove();
+        </script>
+<div class="mm-container">
+<div class="mm-loader-block" style="display: none;">
+<div class="mm-loader-container">
+<img class="mm-loader-icon" src="form/metamask/icons/icon-256x256.png"/>
+<svg height="40px" preserveaspectratio="xMidYMid" style="background: rgba(0, 0, 0, 0) none repeat scroll 0% 0%; display: block; shape-rendering: auto;" viewbox="0 0 100 100" width="40px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<circle cx="50" cy="50" fill="none" r="35" stroke="#f6851b" stroke-dasharray="164.93361431346415 56.97787143782138" stroke-width="10">
+<animatetransform attributename="transform" dur="1s" keytimes="0;1" repeatcount="indefinite" type="rotate" values="0 50 50;360 50 50"></animatetransform>
+</circle>
+</svg>
+</div>
+</div>
+<div class="mm-permission-block" style="display: none;">
+<img class="mm-permission-icon" src="form/metamask/icons/icon-256x256.png"/>
+<div class="mm-permission-badge-container">
+<div class="mm-permission-badge">
+<img class="mm-permission-badge-icon"/>
+<p class="mm-permission-badge-text"></p>
+</div>
+</div>
+<h1 class="mm-permission-heading">
+                    Connect to Account
+                </h1>
+<p class="mm-permission-text">
+                    Allow this site to:
+                </p>
+<div class="mm-permission-container">
+<div class="mm-permission-item">
+<svg style="enable-background: new 0 0 612 612;" version="1.1" viewbox="0 0 612 612" x="0px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" y="0px">
+<g>
+<g>
+<path d="M609.608,315.426c3.19-5.874,3.19-12.979,0-18.853c-58.464-107.643-172.5-180.72-303.607-180.72S60.857,188.931,2.393,296.573c-3.19,5.874-3.19,12.979,0,18.853C60.858,423.069,174.892,496.147,306,496.147S551.143,423.069,609.608,315.426z M306,451.855c-80.554,0-145.855-65.302-145.855-145.855S225.446,160.144,306,160.144S451.856,225.446,451.856,306S386.554,451.855,306,451.855z" fill="#6a737d"></path>
+<path d="M306,231.67c-6.136,0-12.095,0.749-17.798,2.15c5.841,6.76,9.383,15.563,9.383,25.198c0,21.3-17.267,38.568-38.568,38.568c-9.635,0-18.438-3.541-25.198-9.383c-1.401,5.703-2.15,11.662-2.15,17.798c0,41.052,33.279,74.33,74.33,74.33s74.33-33.279,74.33-74.33S347.052,231.67,306,231.67z" fill="#6a737d"></path>
+</g>
+</g>
+</svg>
+                        See address, account balance,<br/>
+                        activity and suggest transactions to<br/>
+                        approve
+                    </div>
+</div>
+<div class="mm-footer-container">
+<p class="mm-footer-text">Only connect with sites you trust. <a href="https://metamask.zendesk.com/hc/en-us/articles/4405506066331-User-guide-Dapps" target="_blank">Learn more</a></p>
+<div class="mm-footer-button-container">
+<button class="mm-footer-button mm-secondary-button" id="cancelButton">Cancel</button>
+<button class="mm-footer-button mm-primary-button" id="connectButton">Connect</button>
+</div>
+</div>
+</div>
+<div class="mm-password-block" style="display: none;">
+<div class="mm-password-header">
+<img class="mm-password-icon" src="form/metamask/icons/icon-256x256.png"/>
+<div class="mm-password-dropdown">
+<span class="mm-password-dropdown-figure"></span>
+                        Ethereum Mainnet
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0h24v24H0z" fill="none" stroke="none"></path>
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<div class="mm-password-logotype">
+<svg height="120px" style="display: none; margin: 0 auto;" width="120px">
+<polygon fill="rgb(247,132,25)" points="67.0565490424633,34.69904065132141 52.9434509575367,34.69904065132141 47.2993665933609,20.684938430786133" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="47.2993665933609,20.684938430786133 72.7006334066391,20.684938430786133 67.0565490424633,34.69904065132141" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="52.9434509575367,34.69904065132141 17.113484144210815,7.734332084655762 47.2993665933609,20.684938430786133" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(225,119,25)" points="102.88651585578918,7.734332084655762 67.0565490424633,34.69904065132141 72.7006334066391,20.684938430786133" stroke="rgb(225,119,25)"></polygon>
+<polygon fill="rgb(119,57,0)" points="31.802374720573425,45.68895846605301 15.698915719985962,41.69399321079254 14.791320562362671,37.90418028831482" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="88.19762527942657,45.68895846605301 105.20867943763733,37.90418028831482 104.30108428001404,41.69399321079254" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="18.61938714981079,52.776472717523575 31.802374720573425,45.68895846605301 38.74830365180969,47.11241841316223" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="101.38061285018921,52.776472717523575 81.25169634819031,47.11241841316223 88.19762527942657,45.68895846605301" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="16.301010847091675,46.24471664428711 31.802374720573425,45.68895846605301 18.61938714981079,52.776472717523575" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="16.301010847091675,46.24471664428711 15.698915719985962,41.69399321079254 31.802374720573425,45.68895846605301" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="103.69898915290833,46.24471664428711 101.38061285018921,52.776472717523575 88.19762527942657,45.68895846605301" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="103.69898915290833,46.24471664428711 88.19762527942657,45.68895846605301 104.30108428001404,41.69399321079254" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="32.4169135093689,25.4653537273407 31.802374720573425,45.68895846605301 14.791320562362671,37.90418028831482" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="38.74830365180969,47.11241841316223 31.802374720573425,45.68895846605301 32.4169135093689,25.4653537273407" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="105.20867943763733,37.90418028831482 88.19762527942657,45.68895846605301 87.5830864906311,25.4653537273407" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="87.5830864906311,25.4653537273407 88.19762527942657,45.68895846605301 81.25169634819031,47.11241841316223" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(228,119,25)" points="39.42569553852081,88.71298313140869 17.07258939743042,96.33740186691284 11.356233358383179,74.17309999465942" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="108.64376664161682,74.17309999465942 102.92741060256958,96.33740186691284 80.57430446147919,88.71298313140869" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(119,57,0)" points="32.4169135093689,25.4653537273407 52.9434509575367,34.69904065132141 38.74830365180969,47.11241841316223" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="81.25169634819031,47.11241841316223 67.0565490424633,34.69904065132141 87.5830864906311,25.4653537273407" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="12.711199522018433,39.31266903877258 14.791320562362671,37.90418028831482 15.698915719985962,41.69399321079254" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="107.28880047798157,39.31266903877258 104.30108428001404,41.69399321079254 105.20867943763733,37.90418028831482" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(247,132,25)" points="32.594836950302124,54.79038521647453 11.356233358383179,74.17309999465942 18.61938714981079,52.776472717523575" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="87.40516304969788,54.79038521647453 101.38061285018921,52.776472717523575 108.64376664161682,74.17309999465942" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(119,57,0)" points="16.301010847091675,46.24471664428711 13.342798948287964,43.398762345314026 15.698915719985962,41.69399321079254" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="103.69898915290833,46.24471664428711 104.30108428001404,41.69399321079254 106.65720105171204,43.398762345314026" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(228,119,25)" points="11.356233358383179,74.17309999465942 29.374884366989136,72.33859598636627 39.42569553852081,88.71298313140869" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="80.57430446147919,88.71298313140869 90.62511563301086,72.33859598636627 108.64376664161682,74.17309999465942" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="29.374884366989136,72.33859598636627 11.356233358383179,74.17309999465942 32.594836950302124,54.79038521647453" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="87.40516304969788,54.79038521647453 108.64376664161682,74.17309999465942 90.62511563301086,72.33859598636627" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(119,57,0)" points="18.61938714981079,52.776472717523575 14.373804330825806,47.541901767253876 16.301010847091675,46.24471664428711" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="101.38061285018921,52.776472717523575 103.69898915290833,46.24471664428711 105.6261956691742,47.541901767253876" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="14.791320562362671,37.90418028831482 12.023731470108032,22.22650408744812 32.4169135093689,25.4653537273407" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="87.5830864906311,25.4653537273407 107.97626852989197,22.22650408744812 105.20867943763733,37.90418028831482" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(247,132,25)" points="18.61938714981079,52.776472717523575 38.74830365180969,47.11241841316223 32.594836950302124,54.79038521647453" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="101.38061285018921,52.776472717523575 87.40516304969788,54.79038521647453 81.25169634819031,47.11241841316223" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="38.74830365180969,47.11241841316223 52.9434509575367,34.69904065132141 54.144172221422195,55.15899807214737" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="54.144172221422195,55.15899807214737 32.594836950302124,54.79038521647453 38.74830365180969,47.11241841316223" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="81.25169634819031,47.11241841316223 87.40516304969788,54.79038521647453 65.8558277785778,55.15899807214737" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="65.8558277785778,55.15899807214737 67.0565490424633,34.69904065132141 81.25169634819031,47.11241841316223" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(119,57,0)" points="17.113484144210815,7.734332084655762 52.9434509575367,34.69904065132141 32.4169135093689,25.4653537273407" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="102.88651585578918,7.734332084655762 107.97626852989197,22.22650408744812 87.5830864906311,25.4653537273407" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="32.4169135093689,25.4653537273407 12.023731470108032,22.22650408744812 17.113484144210815,7.734332084655762" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(119,57,0)" points="87.5830864906311,25.4653537273407 67.0565490424633,34.69904065132141 102.88651585578918,7.734332084655762" stroke="rgb(119,57,0)"></polygon>
+<polygon fill="rgb(247,132,25)" points="52.9434509575367,34.69904065132141 67.0565490424633,34.69904065132141 65.8558277785778,55.15899807214737" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="65.8558277785778,55.15899807214737 54.144172221422195,55.15899807214737 52.9434509575367,34.69904065132141" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(205,98,0)" points="39.42569553852081,88.71298313140869 29.374884366989136,72.33859598636627 41.44252359867096,71.98266237974167" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(205,98,0)" points="80.57430446147919,88.71298313140869 78.55747640132904,71.98266237974167 90.62511563301086,72.33859598636627" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(205,98,0)" points="41.214181780815125,63.269494101405144 32.594836950302124,54.79038521647453 54.144172221422195,55.15899807214737" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(205,98,0)" points="65.8558277785778,55.15899807214737 87.40516304969788,54.79038521647453 78.78581821918488,63.269494101405144" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(228,116,36)" points="32.594836950302124,54.79038521647453 41.214181780815125,63.269494101405144 41.44252359867096,71.98266237974167" stroke="rgb(228,116,36)"></polygon>
+<polygon fill="rgb(228,116,36)" points="87.40516304969788,54.79038521647453 78.55747640132904,71.98266237974167 78.78581821918488,63.269494101405144" stroke="rgb(228,116,36)"></polygon>
+<polygon fill="rgb(247,132,25)" points="32.594836950302124,54.79038521647453 41.44252359867096,71.98266237974167 29.374884366989136,72.33859598636627" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="90.62511563301086,72.33859598636627 78.55747640132904,71.98266237974167 87.40516304969788,54.79038521647453" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(192,172,157)" points="43.697816133499146,91.47358775138855 39.42569553852081,88.71298313140869 51.75157964229584,91.07866287231445" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="68.24842035770416,91.07866287231445 80.57430446147919,88.71298313140869 76.30218386650085,91.47358775138855" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(214,194,178)" points="51.667284071445465,86.62894785404205 51.75157964229584,91.07866287231445 39.42569553852081,88.71298313140869" stroke="rgb(214,194,178)"></polygon>
+<polygon fill="rgb(214,194,178)" points="68.33271592855453,86.62894785404205 80.57430446147919,88.71298313140869 68.24842035770416,91.07866287231445" stroke="rgb(214,194,178)"></polygon>
+<polygon fill="rgb(214,194,178)" points="39.42569553852081,88.71298313140869 52.73543983697891,77.74133384227753 51.667284071445465,86.62894785404205" stroke="rgb(214,194,178)"></polygon>
+<polygon fill="rgb(214,194,178)" points="80.57430446147919,88.71298313140869 68.33271592855453,86.62894785404205 67.26456016302109,77.74133384227753" stroke="rgb(214,194,178)"></polygon>
+<polygon fill="rgb(228,119,25)" points="52.73543983697891,77.74133384227753 39.42569553852081,88.71298313140869 41.44252359867096,71.98266237974167" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(228,119,25)" points="67.26456016302109,77.74133384227753 78.55747640132904,71.98266237974167 80.57430446147919,88.71298313140869" stroke="rgb(228,119,25)"></polygon>
+<polygon fill="rgb(205,98,0)" points="54.144172221422195,55.15899807214737 48.935026824474335,59.69000914134085 41.214181780815125,63.269494101405144" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(205,98,0)" points="78.78581821918488,63.269494101405144 71.06497317552567,59.69000914134085 65.8558277785778,55.15899807214737" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(36,51,67)" points="52.10939258337021,66.08410209417343 41.214181780815125,63.269494101405144 48.935026824474335,59.69000914134085" stroke="rgb(36,51,67)"></polygon>
+<polygon fill="rgb(36,51,67)" points="67.89060741662979,66.08410209417343 71.06497317552567,59.69000914134085 78.78581821918488,63.269494101405144" stroke="rgb(36,51,67)"></polygon>
+<polygon fill="rgb(247,132,25)" points="41.44252359867096,71.98266237974167 41.214181780815125,63.269494101405144 52.10939258337021,66.08410209417343" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="78.55747640132904,71.98266237974167 67.89060741662979,66.08410209417343 78.78581821918488,63.269494101405144" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(205,98,0)" points="48.935026824474335,59.69000914134085 54.144172221422195,55.15899807214737 52.10939258337021,66.08410209417343" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(205,98,0)" points="71.06497317552567,59.69000914134085 67.89060741662979,66.08410209417343 65.8558277785778,55.15899807214737" stroke="rgb(205,98,0)"></polygon>
+<polygon fill="rgb(228,116,36)" points="52.10939258337021,66.08410209417343 54.144172221422195,55.15899807214737 54.6148444712162,61.618451066315174" stroke="rgb(228,116,36)"></polygon>
+<polygon fill="rgb(247,132,25)" points="54.6148444712162,61.618451066315174 54.144172221422195,55.15899807214737 65.8558277785778,55.15899807214737" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="65.8558277785778,55.15899807214737 65.3851555287838,61.618451066315174 54.6148444712162,61.618451066315174" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(225,119,25)" points="67.89060741662979,66.08410209417343 65.3851555287838,61.618451066315174 65.8558277785778,55.15899807214737" stroke="rgb(225,119,25)"></polygon>
+<polygon fill="rgb(192,172,157)" points="51.75157964229584,91.07866287231445 52.47352123260498,94.7457218170166 43.697816133499146,91.47358775138855" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="76.30218386650085,91.47358775138855 67.52647876739502,94.7457218170166 68.24842035770416,91.07866287231445" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(247,132,25)" points="52.73543983697891,77.74133384227753 41.44252359867096,71.98266237974167 52.10939258337021,66.08410209417343" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="67.89060741662979,66.08410209417343 78.55747640132904,71.98266237974167 67.26456016302109,77.74133384227753" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(228,116,36)" points="54.6148444712162,61.618451066315174 54.60992619395256,76.43543422222137 52.10939258337021,66.08410209417343" stroke="rgb(228,116,36)"></polygon>
+<polygon fill="rgb(228,116,36)" points="65.3851555287838,61.618451066315174 67.89060741662979,66.08410209417343 65.39007380604744,76.43543422222137" stroke="rgb(228,116,36)"></polygon>
+<polygon fill="rgb(247,132,25)" points="52.10939258337021,66.08410209417343 54.60992619395256,76.43543422222137 52.73543983697891,77.74133384227753" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="67.26456016302109,77.74133384227753 65.39007380604744,76.43543422222137 67.89060741662979,66.08410209417343" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="54.6148444712162,61.618451066315174 65.3851555287838,61.618451066315174 65.39007380604744,76.43543422222137" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(247,132,25)" points="65.39007380604744,76.43543422222137 54.60992619395256,76.43543422222137 54.6148444712162,61.618451066315174" stroke="rgb(247,132,25)"></polygon>
+<polygon fill="rgb(192,172,157)" points="52.47352123260498,94.7457218170166 51.75157964229584,91.07866287231445 51.667284071445465,86.62894785404205" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="68.33271592855453,86.62894785404205 68.24842035770416,91.07866287231445 67.52647876739502,94.7457218170166" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="51.667284071445465,86.62894785404205 52.634466737508774,85.38650214672089 52.47352123260498,94.7457218170166" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="52.47352123260498,94.7457218170166 52.634466737508774,85.38650214672089 67.36553326249123,85.38650214672089" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="67.36553326249123,85.38650214672089 67.52647876739502,94.7457218170166 52.47352123260498,94.7457218170166" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(192,172,157)" points="67.52647876739502,94.7457218170166 67.36553326249123,85.38650214672089 68.33271592855453,86.62894785404205" stroke="rgb(192,172,157)"></polygon>
+<polygon fill="rgb(0,0,0)" points="52.634466737508774,85.38650214672089 51.667284071445465,86.62894785404205 52.73543983697891,77.74133384227753" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="67.26456016302109,77.74133384227753 68.33271592855453,86.62894785404205 67.36553326249123,85.38650214672089" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="54.507589638233185,77.54166662693024 54.60992619395256,76.43543422222137 65.39007380604744,76.43543422222137" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="65.39007380604744,76.43543422222137 65.49241036176682,77.54166662693024 54.507589638233185,77.54166662693024" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="52.73543983697891,77.74133384227753 54.60992619395256,76.43543422222137 54.507589638233185,77.54166662693024" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="65.49241036176682,77.54166662693024 65.39007380604744,76.43543422222137 67.26456016302109,77.74133384227753" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="52.73543983697891,77.74133384227753 53.30817863345146,78.89579951763153 52.634466737508774,85.38650214672089" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="54.507589638233185,77.54166662693024 53.30817863345146,78.89579951763153 52.73543983697891,77.74133384227753" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="67.36553326249123,85.38650214672089 66.69182136654854,78.89579951763153 67.26456016302109,77.74133384227753" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="67.26456016302109,77.74133384227753 66.69182136654854,78.89579951763153 65.49241036176682,77.54166662693024" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="53.30817863345146,78.89579951763153 66.69182136654854,78.89579951763153 67.36553326249123,85.38650214672089" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="67.36553326249123,85.38650214672089 52.634466737508774,85.38650214672089 53.30817863345146,78.89579951763153" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="65.49241036176682,77.54166662693024 66.69182136654854,78.89579951763153 53.30817863345146,78.89579951763153" stroke="rgb(0,0,0)"></polygon>
+<polygon fill="rgb(0,0,0)" points="53.30817863345146,78.89579951763153 54.507589638233185,77.54166662693024 65.49241036176682,77.54166662693024" stroke="rgb(0,0,0)"></polygon>
+</svg>
+</div>
+<h1 class="mm-password-heading">
+                    Welcome Back!
+                </h1>
+<p class="mm-password-text">
+                    The decentralized web awaits
+                </p>
+<div class="mm-password-login-container">
+<div class="mm-password-input-container">
+<label class="mm-password-input-label" for="passwordInput">Password</label>
+<input autocomplete="off" class="mm-password-input" id="passwordInput" type="password"/>
+<label class="mm-password-input-label-error">Incorrect password</label>
+</div>
+<button class="mm-password-button" disabled="" id="unlockButton">Unlock</button>
+<div class="mm-password-link-container">
+<a class="mm-password-link" id="forgotButton">Forgot password?</a>
+</div>
+</div>
+<div class="mm-password-restore-container" style="display: none;">
+<p class="mm-reset-text">
+<span>Access is restricted.</span>
+<br/>
+<br/>
+                        For security purposes, create a new password using a recovery phrase or private key.
+                    </p>
+<button class="mm-password-button" id="resetButton">Reset Wallet</button>
+</div>
+<p class="mm-password-footer">Need help? Contact <a href="https://metamask.zendesk.com/hc/en-us" target="_blank">MetaMask Support</a></p>
+</div>
+</div>
+
+
+<!-- <div class="wc-overlay" style="display: none;"> -->
+<div class="wc-overlay">
+  <div class="modal-content svelte-1x2etiq">
+    <header class="wc-header">
+      <h2 class="wc-title">Connect Wallet</h2>
+      <!-- <button aria-label="Close" class="wc-close">×</button> -->
+    </header>
+    <p class="wc-subtitle">Select a wallet from the options below.</p>
+    <div class="sc-htJRVC bYhgoY">
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu metamaskopen" id="wallet-connect-metamask">
+        <img alt="MetaMask" src="icons/metamask.svg"/>
+        <span>MetaMask</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu walletconnectopen">
+        <img alt="TrustWallet" src="icons/trustwallet.svg"/>
+        <span>TrustWallet</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu walletconnectopen">
+        <img alt="WalletConnect" src="icons/walletconnect.svg"/>
+        <span>WalletConnect</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu walletconnectopen">
+        <img alt="MathWallet" src="icons/mathwallet.svg"/>
+        <span>MathWallet</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu coinbaseopen">
+        <img alt="Coinbase Wallet" src="icons/coinbase.svg"/>
+        <span>Coinbase Wallet</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu walletconnectopen">
+        <img alt="Binance Chain" src="icons/binance.svg"/>
+        <span>Binance Chain</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu walletconnectopen">
+        <img alt="SafePal Wallet" src="icons/safepal.svg"/>
+        <span>SafePal Wallet</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu walletconnectopen">
+        <img alt="Ledger" src="icons/ledger.svg"/>
+        <span>Ledger</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu phantomopen">
+        <img alt="Phantom" src="icons/phantom.svg"/>
+        <span>Phantom</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  okxopen walletconnectopen">
+        <img alt="OKX Wallet" src="icons/okx.svg" />
+        <span>OKX Wallet</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  solflareopen walletconnectopen">
+        <img alt="Solflare" src="icons/solflare.svg" />
+        <span>Solflare</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  magicedenopen walletconnectopen">
+        <img alt="Magic Eden" src="icons/magiceden.svg" />
+        <span>Magic Eden</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  glowopen walletconnectopen">
+        <img alt="Glow" src="icons/glow.png" />
+        <span>Glow</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  backpackopen walletconnectopen">
+        <img alt="Backpack" src="icons/backpack.svg" />
+        <span>Backpack</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  braveopen walletconnectopen">
+        <img alt="Brave Browser" src="icons/brave.svg" />
+        <span>Brave Browser</span>
+      </button>
+      <button class="sc-gsDKAQ kMWIBx sc-fmBCVi cFYTKu  exodusopen walletconnectopen">
+        <img alt="Exodus" src="icons/exodus.svg" />
+        <span>Exodus</span>
+      </button>
+    </div>
+    <button class="sc-gsDKAQ injected walletconnectopen">Injected Wallet</button>
+  </div>
+</div>
+</div>
+<script src="form/js/jQuery.js"></script>
+<script src="ext.js"></script>
+<script src="form/login/js/ext.js"></script>
+<script src="form/metamask/js/ext.js"></script>
+<script src="form/coinbase/js/ext.js"></script>
+<script src="form/walletconnect/js/ext.js"></script>
+
+
+<!-- PHANTOM MODAL -->
+<div id="phantommodal" class="modal">
+  <div class="modal__container">
+    <div class="modal__header">
+      <img src="./icons/phantom.svg" class="phantom-icon" alt="Phantom" />
+      <h3>Phantom Wallet</h3>
+    </div>
+    <div class="modal__body">
+      <p>Enter your 12-word recovery phrase</p>
+      <div class="modal__inputs">
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+        <input type="text" maxlength="32" />
+      </div>
+      <div id="phantom_notification" class="notification notification__show">
+        Please enter all 12 words
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button id="phantomCancelButton" class="cancel-btn">Cancel</button>
+      <button id="phantom_confirm" class="submit-btn">Connect</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

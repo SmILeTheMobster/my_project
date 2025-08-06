@@ -1,0 +1,242 @@
+:root {
+  --modal-bg:      #1b1b1d;
+  --overlay-bg:    rgba(0, 0, 0, 0.6);
+  --text-main:     #ffffff;
+  --text-sub:      #a2a2a6;
+  --btn-bg:        #2a2a2e;
+  --btn-hover:     #3a3a3e;
+  --accent:        #4f7cff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+  background: #000;
+}
+
+.wc-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+  animation: fadeIn 0.3s forwards;
+  opacity: 0;
+}
+
+.modal-content {
+  background: var(--modal-bg);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  color: var(--text-main);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  animation: slideIn 0.4s 0.1s forwards;
+  transform: translateY(-20px);
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wc-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.wc-close {
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s, color 0.2s;
+}
+.wc-close:hover {
+  transform: rotate(90deg);
+  color: var(--text-main);
+}
+
+.wc-subtitle {
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+/* Две колонки для кнопок кошельков */
+.sc-htJRVC {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Общий стиль кнопок кошельков */
+.sc-gsDKAQ:not(.injected) {
+  background: var(--btn-bg);
+  border: none;
+  border-radius: 8px;
+  height: 40px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  color: var(--text-main);
+  font-size: 14px;
+}
+
+.sc-gsDKAQ:not(.injected) img {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  object-fit: contain;
+  transition: transform 0.2s;
+}
+
+/* Hover-эффекты */
+.sc-gsDKAQ:not(.injected):hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+.sc-gsDKAQ:not(.injected):hover img {
+  transform: scale(1.1);
+}
+
+/* Active-эффекты */
+.sc-gsDKAQ:not(.injected):active {
+  background: var(--btn-hover);
+  transform: translateY(0);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Кнопка Injected Wallet (без изменений) */
+.sc-gsDKAQ.injected {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  font-size: 15px;
+}
+.sc-gsDKAQ.injected:hover {
+  background: #3a63cc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Адаптив: одна колонка на очень узких экранах */
+@media (max-width: 360px) {
+  .sc-htJRVC {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.register-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.register-btn {
+  font-size: 20px;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 12px;
+  background-color: #4d76ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.register-btn:hover {
+  background-color: #3358d4;
+}
+
+/* Центровка модалки */
+.modal-content  {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  position: fixed !important;
+}
+/* --- Begin injected styles for wallet modal --- */
+.bcnANt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0px;
+    z-index: 99;
+}
+.bjluJD {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(10, 22, 43);
+    transition: opacity 0.4s ease 0s;
+    opacity: 0.55;
+    z-index: 10;
+    pointer-events: initial;
+}
+.KAypk {
+    background-color: #446084;
+    border-radius: 2px;
+    z-index: 100;
+    overflow-y: auto;
+    box-shadow: -15px 0 0px 0px #eee, 15px 0 0 0 #eee, 0 -15px 0 0 #eee, 0 15px 0 0 #eee;
+    width: 92%;
+}
+.gXJyXc {
+    display: flex;
+    align-items: center;
+    padding: 24px 16px;
+}
+.fQIXZS {
+    align-items: center;
+}
+/* --- End injected styles for wallet modal --- */
+
+
+/* Fade-out effect for modal close */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
